@@ -1,0 +1,31 @@
+services:
+  # บริการฐานข้อมูล MariaDB
+  db:
+    image: mariadb:latest
+    container_name: mariadb_container
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpassword  # เปลี่ยนเป็นรหัสผ่าน Root ที่คุณต้องการ
+      MYSQL_DATABASE: my_database      # ชื่อฐานข้อมูลเริ่มต้นที่ระบบจะสร้างให้
+      MYSQL_USER: my_user              # ชื่อผู้ใช้เริ่มต้น
+      MYSQL_PASSWORD: my_password      # รหัสผ่านของผู้ใช้เริ่มต้น
+    ports:
+      - "3306:3306"
+    volumes:
+      - mariadb_data:/var/lib/mysql
+
+  # บริการ phpMyAdmin สำหรับจัดการฐานข้อมูลผ่านเว็บ
+  phpmyadmin:
+    image: phpmyadmin:latest
+    container_name: phpmyadmin_container
+    restart: always
+    environment:
+      PMA_HOST: db                     # ชี้ไปยังชื่อ service ของ MariaDB ด้านบน
+      PMA_PORT: 3306
+    ports:
+      - "8080:80"                      # เปิดเข้าหน้าเว็บผ่านพอร์ต 8080
+    depends_on:
+      - db
+
+volumes:
+  mariadb_data:                        # เก็บข้อมูลฐานข้อมูลไว้ในเครื่อง ไม่ให้หายเวลาปิดคอนเทนเนอร์

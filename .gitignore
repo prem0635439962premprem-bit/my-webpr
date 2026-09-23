@@ -1,0 +1,5 @@
+back/.env
+
+back/node_modules
+
+test1/node_modules/
